@@ -531,6 +531,7 @@ model Vehicle {
   @@unique([companyId, id])
   @@unique([companyId, plate])
   @@unique([companyId, vin])
+  @@index([companyId, customerId])
   @@map("vehicle")
   @@schema("crm")
 }
@@ -1271,6 +1272,7 @@ model StockMovement {
   @@unique([companyId, idempotencyKey])
   @@unique([companyId, id])
   @@index([branchId, partId, createdAt])
+  @@index([partId, createdAt(sort: Desc)])
   @@index([supplierId])
   @@map("stock_movement")
   @@schema("inventory")

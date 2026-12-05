@@ -12,6 +12,14 @@
 | 2 Catalog/inventory/procurement | **In progress:** parts catalogue, stock at weighted average, receipts and counted adjustments; suppliers, supplier bills matched to deliveries, supplier payments; special orders; transfers between branches. Not yet: purchase orders, returns to suppliers. |
 | 4–7 | Not started. |
 
+## 2026-12-05: Database audit, phase 1, and two lookup indexes
+
+- Owner's database brief: audit first. Report and diagrams in `docs/database/`. Verdict: no rebuild needed; main risks are database privileges, no statement limits, untested restore and report speed.
+- Migration `20261210090000_lookup_indexes` (a customer's vehicles; a part's movements). Measured on synthetic volume; costs some insert speed on stock movements.
+- Not applied to production. Merging to `main` applies it there.
+- Run: build, type-check, lint, unit, migration drift check, API integration 318/318.
+- Newer than the entries below: demo mode is on in production (view only, synthetic company).
+
 ## 2026-12-05: Cloud API and database reachable
 
 - Observed (read-only), after the owner added the database settings and redeployed: `/api/v1/health/ready` returns 200 with the database up; Neon database `erp` has 61 tables and a migration history; the web sign-in page returns 200.
